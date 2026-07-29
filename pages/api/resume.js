@@ -1,14 +1,20 @@
-// import puppeteer from "puppeteer-core"
-import chromium from "chrome-aws-lambda"
+import chromium from "@sparticuz/chromium"
+import puppeteer from "puppeteer-core"
 
 export default async function returnResume(req, res) {
   const pdf = await (async function printPDF() {
-    const browser = await chromium.puppeteer.launch({
+    const browser = await puppeteer.launch({
       args: chromium.args,
-      defaultViewport: chromium.defaultViewport,
-      executablePath: await chromium.executablePath,
-      headless: true,
-      ignoreHTTPSErrors: true,
+      defaultViewport: {
+        deviceScaleFactor: 1,
+        hasTouch: false,
+        height: 1080,
+        isLandscape: false,
+        isMobile: false,
+        width: 1920,
+      },
+      executablePath: await chromium.executablePath(),
+      headless: "shell",
     })
     const page = await browser.newPage()
     await page.goto("https://mpq.dev/resume", { waitUntil: "networkidle0" })

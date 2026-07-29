@@ -25,11 +25,9 @@ const PageNavLink = ({ active, href, text, subPath }) => {
   const portfolioSubPath = href === `/portfolio` && subPath
   return (
     <li className={active ? styles.active : null} name={href}>
-      <Link href={href}>
-        <a className={`${styles.anchor}`}>
-          {portfolioSubPath && <span>&larr;</span>}
-          {text}
-        </a>
+      <Link href={href} className={`${styles.anchor}`}>
+        {portfolioSubPath && <span>&larr;</span>}
+        {text}
       </Link>
       {portfolioSubPath && ` / ${subPath}`}
     </li>

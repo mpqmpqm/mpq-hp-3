@@ -21,9 +21,7 @@ export const markdownToReact = ({ content }) =>
             children,
           },
         }) => (
-          <Link href={href}>
-            <a>{children[0].value}</a>
-          </Link>
+          <Link href={href}>{children[0].value}</Link>
         ),
       },
       passNode: true,

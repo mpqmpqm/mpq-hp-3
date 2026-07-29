@@ -22,9 +22,7 @@ const portfolio = ({ content, links }) => {
           {links.map(({ path, title, tags }) => (
             <div className={styles.project} key={path}>
               <h2 className={styles.title}>
-                <Link href={`/${path}`}>
-                  <a>{title}</a>
-                </Link>
+                <Link href={`/${path}`}>{title}</Link>
               </h2>
               <p className={styles.tags}>
                 <i>Tags:</i> {tags}

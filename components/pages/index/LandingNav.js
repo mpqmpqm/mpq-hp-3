@@ -4,10 +4,12 @@ import Link from "next/link"
 const LandingLink = ({ href, text, i }) => {
   return (
     <li className={styles.listItem}>
-      <Link href={href}>
-        <a className={styles.anchor} style={{ animationDelay: `${i / 20}s` }}>
-          {text}&nbsp;
-        </a>
+      <Link
+        href={href}
+        className={styles.anchor}
+        style={{ animationDelay: `${i / 20}s` }}
+      >
+        {text}&nbsp;
       </Link>
     </li>
   )

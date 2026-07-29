@@ -1,1 +1,26 @@
 # Homepage for MPQ
+
+## Development
+
+Use Node 22 and install dependencies with npm:
+
+```sh
+nvm use
+npm install
+npm run dev
+```
+
+## GitHub content
+
+Pages are statically generated from the private `mpqmpqm/resume` repository.
+Set `GITHUB_CONTENT_TOKEN` to a fine-grained GitHub personal access token with
+read-only Contents permission for that repository.
+
+`GITHUB_TOKEN` and the legacy `GITHUB_KEY` name are accepted as fallbacks, but
+new deployments should use `GITHUB_CONTENT_TOKEN`.
+
+## Deployment
+
+The app declares Node 22 in `package.json` and `.nvmrc`. Configure the deployment
+project to use Node 22, add `GITHUB_CONTENT_TOKEN` to every environment that
+builds the app, and redeploy after changing either setting.
