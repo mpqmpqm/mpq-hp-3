@@ -10,9 +10,14 @@ npm install
 npm run dev
 ```
 
+In development, content is read directly from `~/code/resume`. Refresh the page
+after editing a Markdown file to see the change; no commit or push is required.
+Set `RESUME_CONTENT_PATH` if the local repository lives somewhere else.
+
 ## GitHub content
 
-Pages are statically generated from the private `mpqmpqm/resume` repository.
+Production pages are statically generated from the private
+`mpqmpqm/resume` repository.
 Set `GITHUB_CONTENT_TOKEN` to a fine-grained GitHub personal access token with
 read-only Contents permission for that repository.
 

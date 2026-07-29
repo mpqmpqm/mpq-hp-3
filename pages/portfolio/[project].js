@@ -8,7 +8,7 @@ const project = ({ content, title }) => {
   return (
     <>
       <Head>
-        <title>MPQ | {title}</title>
+        <title>{`MPQ | ${title}`}</title>
         <meta name="og:title" content={`${title} | MPQ`} />
       </Head>
       <Layout subPath={title}>
